@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import "./App.css";
 import EmployeeForm from "./components/EmployeeForm";
 import EmployeeFilters from "./components/EmployeeFilters";
 import EmployeeTable from "./components/EmployeeTable";
@@ -117,15 +118,19 @@ export default function App() {
     }
   };
 
-  return (
-    <div style={{ maxWidth: 960, margin: "2rem auto", padding: "0 1rem", fontFamily: "sans-serif" }}>
-      <h2>Employee Management (Module 2)</h2>
+    return (
+    <div className="app-container">
+      <header className="app-header">
+        <div>
+          <h2>Employee Management</h2>
+          <p className="app-subtitle">HRMS Module 2 — Directory & Records</p>
+        </div>
+        <span className="count-pill">
+          {employees.length} {employees.length === 1 ? "Employee" : "Employees"}
+        </span>
+      </header>
 
-      {errorMsg && (
-        <p style={{ color: "#b91c1c", background: "#fee2e2", padding: "8px 12px", borderRadius: 4 }}>
-          {errorMsg}
-        </p>
-      )}
+      {errorMsg && <div className="error-banner">{errorMsg}</div>}
 
       <EmployeeForm
         form={form}
